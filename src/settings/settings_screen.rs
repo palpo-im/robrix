@@ -1,7 +1,7 @@
 
 use makepad_widgets::*;
 
-use crate::{home::navigation_tab_bar::{NavigationBarAction, get_own_profile}, profile::user_profile::UserProfile, settings::account_settings::AccountSettingsWidgetExt};
+use crate::{home::navigation_tab_bar::{NavigationBarAction, get_own_profile}, profile::user_profile::UserProfile, settings::account_settings::AccountSettingsWidgetExt, settings::push_settings::PushSettingsWidgetExt};
 
 live_design! {
     use link::theme::*;
@@ -12,6 +12,7 @@ live_design! {
     use crate::shared::styles::*;
     use crate::shared::icon_button::*;
     use crate::settings::account_settings::AccountSettings;
+    use crate::settings::push_settings::PushSettings;
     use link::tsp_link::TspSettingsScreen;
     use link::tsp_link::CreateWalletModal;
     use link::tsp_link::CreateDidModal;
@@ -75,14 +76,15 @@ live_design! {
 
                 <LineH> { width: 400, padding: 10, margin: {top: 20, bottom: 5} }
 
+                // Push notification settings section.
+                push_settings = <PushSettings> {}
+
+                <LineH> { width: 400, padding: 10, margin: {top: 20, bottom: 5} }
+
                 // The TSP wallet settings section.
                 tsp_settings_screen = <TspSettingsScreen> {}
 
                 <LineH> { width: 400, padding: 10, margin: {top: 20, bottom: 5} }
-
-                // Add other settings sections here as needed.
-                // Don't forget to add a `show()` fn to those settings sections
-                // and call them in `SettingsScreen::show()`.
             }
         }
 
@@ -187,6 +189,7 @@ impl SettingsScreen {
             return;
         };
         self.view.account_settings(ids!(account_settings)).populate(cx, profile);
+        self.view.push_settings(ids!(push_settings)).show(cx);
         self.view.button(ids!(close_button)).reset_hover(cx);
         cx.set_key_focus(self.view.area());
         self.redraw(cx);

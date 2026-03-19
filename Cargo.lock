@@ -2619,6 +2619,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "inflow"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
 name = "inout"
 version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4886,6 +4895,7 @@ dependencies = [
  "imbl",
  "imghdr",
  "indexmap 2.13.0",
+ "inflow",
  "linkify",
  "makepad-code-editor",
  "makepad-widgets",

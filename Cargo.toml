@@ -28,6 +28,8 @@ robius-directories = { git = "https://github.com/project-robius/robius" }
 robius-location = { git = "https://github.com/project-robius/robius" }
 
 
+inflow = { path = "E:/Works/taidge/inflow" }
+
 anyhow = "1.0"
 bitflags = "2.6.0"
 blurhash = { version = "0.2.3", default-features = false }

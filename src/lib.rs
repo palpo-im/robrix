@@ -40,6 +40,9 @@ pub mod tsp;
 pub mod tsp_dummy;
 
 
+/// Push notification management and gateway configuration.
+pub mod push_notifications;
+
 // Matrix stuff
 pub mod sliding_sync;
 pub mod space_service_sync;
